@@ -1,0 +1,104 @@
+# Final main against commit 1 (original code), code only; the record files (SELECTION.md, MIGRATION_LOG.md, REPORT.md, attempts.jsonl, curves.pdf, final_vs_original.diff, trace) are left out.
+# Files changed: 1; lines added: 19; lines deleted: 9
+# Original files modified: glue_evaluator.py
+# New code files: none
+
+diff --git a/glue_evaluator.py b/glue_evaluator.py
+index bc768bd..76f74a9 100644
+--- a/glue_evaluator.py
++++ b/glue_evaluator.py
+@@ -38,6 +38,13 @@ def set_seed(seed):
+     np.random.seed(seed)
+ 
+ 
++def get_device(device_index):
++    """Maps the accelerator index to a torch.device: CUDA if available, otherwise TPU (None means CPU)."""
++    if device_index is None:
++        return None
++    return torch.device('cuda' if torch.cuda.is_available() else 'tpu', device_index)
++
++
+ TASK_TO_KEYS = {
+     "cola": ("sentence", None),
+     "mnli": ("premise", "hypothesis"),
+@@ -129,12 +136,15 @@ class GLUEvaluator:
+         Args:
+             task_name (str): task name, e.g. 'rte'.
+             model_name (str): model name, e.g. 'bert-base-uncased'.
+-            device (int): GPU device to run on, if None will run on CPU.
++            device (int): index of the GPU or TPU to run on, if None will run on CPU.
+ 
+         """
+         self.task_name = task_name
+         self.model_name = model_name
+-        self.device = device
++        self.device = get_device(device)
++        if self.device is not None and self.device.type == 'tpu':
++            # torch_tpu defaults to 'medium' (bfloat16-level matmuls); 'highest' is the stock PyTorch default
++            torch.set_float32_matmul_precision('highest')
+ 
+         # initialization
+         self.is_regression = task_name == 'stsb'
+@@ -285,7 +295,7 @@ class GLUEvaluator:
+ 
+         # moving model to the required device
+         if self.device is not None:
+-            self.model.cuda(self.device)
++            self.model.to(self.device)
+ 
+         # train and evaluate
+         for epoch in range(num_epochs):
+@@ -361,7 +371,7 @@ class GLUEvaluator:
+ 
+         # move the model the required device
+         if self.device is not None:
+-            self.model.cuda(self.device)
++            self.model.to(self.device)
+ 
+         LOGGER.info(f'Exporting model test set predictions to: {output_path}.')
+ 
+@@ -382,7 +392,7 @@ class GLUEvaluator:
+             for batch in dataloader:
+                 # move batch data to gpu
+                 if self.device is not None:
+-                    batch = tuple(obj.cuda(self.device) for obj in batch)
++                    batch = tuple(obj.to(self.device) for obj in batch)
+ 
+                 input_ids, attention_mask, token_type_ids = batch
+ 
+@@ -512,7 +522,7 @@ class GLUEvaluator:
+ 
+         # align the y-axis text to the left
+         yax = ax.get_yaxis()
+-        pad = max(T.label.get_window_extent().width for T in yax.majorTicks)
++        pad = max(T.label1.get_window_extent().width for T in yax.majorTicks)
+         yax.set_tick_params(pad=pad)
+ 
+         if output_path:
+@@ -522,7 +532,7 @@ class GLUEvaluator:
+             plt.show()
+ 
+         if self.device is not None:
+-            self.model.cuda(self.device)
++            self.model.to(self.device)
+ 
+     def set_uniform_mask(self, mask_size):
+         """Uniformly chooses `mask_size` parameters from the model and generates a boolean mask for every component.
+@@ -652,7 +662,7 @@ class GLUEvaluator:
+         for step, batch in enumerate(train_dataloader):
+             # move batch data to gpu
+             if self.device is not None:
+-                batch = tuple(obj.cuda(self.device) for obj in batch)
++                batch = tuple(obj.to(self.device) for obj in batch)
+ 
+             if 'roberta' in self.model_name:
+                 input_ids, attention_mask, labels = batch
+@@ -715,7 +725,7 @@ class GLUEvaluator:
+         for step, batch in enumerate(dataloader):
+             # move batch data to gpu
+             if self.device is not None:
+-                batch = tuple(obj.cuda(self.device) for obj in batch)
++                batch = tuple(obj.to(self.device) for obj in batch)
+ 
+             if 'roberta' in self.model_name:
+                 input_ids, attention_mask, labels = batch
