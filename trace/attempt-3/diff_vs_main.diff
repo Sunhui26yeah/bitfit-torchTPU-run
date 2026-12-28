@@ -1,0 +1,13 @@
+diff --git a/glue_evaluator.py b/glue_evaluator.py
+index e2df795..50a0ab0 100644
+--- a/glue_evaluator.py
++++ b/glue_evaluator.py
+@@ -519,7 +519,7 @@ class GLUEvaluator:
+ 
+         # align the y-axis text to the left
+         yax = ax.get_yaxis()
+-        pad = max(T.label.get_window_extent().width for T in yax.majorTicks)
++        pad = max(T.label1.get_window_extent().width for T in yax.majorTicks)
+         yax.set_tick_params(pad=pad)
+ 
+         if output_path:

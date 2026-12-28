@@ -1,0 +1,22 @@
+===== occurrence 1 at 2026-12-28T21:08:30Z =====
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+  torch.set_float32_matmul_precision(p); print('tpu float32', p, err(A@B), 'linear', err(torch.nn.functional.linear(A,B.T)))
+cpu float32 rel err 2.4989748255491125e-07
+default precision setting medium
+tpu float32 default 0.0023386021379831466
+cpu bfloat16 inputs, for scale 0.0028697112183498664
+tpu float32 highest 8.203733374188116e-08 linear 8.203733374188116e-08
+tpu float32 high 1.3001514465453807e-05 linear 1.3001514465453807e-05
+tpu float32 medium 0.0023386021379831466 linear 0.0023386021379831466
+==
+venv/lib/python3.12/site-packages/torch_tpu/_internal/precision/precision.py:59:  This setting overrides `torch.set_float32_matmul_precision`, the global knob
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:326:  # Monkey patch torch.set_float32_matmul_precision and
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:327:  # torch.get_float32_matmul_precision to maintain global precision state.
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:330:  @functools.wraps(torch.set_float32_matmul_precision)
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:345:  @functools.wraps(torch.get_float32_matmul_precision)
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:361:  torch.set_float32_matmul_precision = _tpu_set_precision
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:362:  torch.get_float32_matmul_precision = _tpu_get_precision
+==
+torch.set_float32_matmul_precision('medium') for better 
