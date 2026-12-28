@@ -1,0 +1,215 @@
+===== occurrence 1 at 2026-12-28T21:02:34Z =====
+/home/huisun/bitfit/repo/glue_evaluator.py:109: SyntaxWarning: invalid escape sequence '\m'
+  'attention.self.query.bias': '$\mathbf{b}_{q}^{\ell}$',
+/home/huisun/bitfit/repo/glue_evaluator.py:110: SyntaxWarning: invalid escape sequence '\m'
+  'attention.self.key.bias': '$\mathbf{b}_{k}^{\ell}$',
+/home/huisun/bitfit/repo/glue_evaluator.py:111: SyntaxWarning: invalid escape sequence '\m'
+  'attention.self.value.bias': '$\mathbf{b}_{v}^{\ell}$',
+/home/huisun/bitfit/repo/glue_evaluator.py:112: SyntaxWarning: invalid escape sequence '\m'
+  'attention.output.dense.bias': '$\mathbf{b}_{m_1}^{\ell}$',
+/home/huisun/bitfit/repo/glue_evaluator.py:113: SyntaxWarning: invalid escape sequence '\m'
+  'attention.output.LayerNorm.bias': '$\mathbf{b}_{LN_1}^{\ell}$',
+/home/huisun/bitfit/repo/glue_evaluator.py:114: SyntaxWarning: invalid escape sequence '\m'
+  'intermediate.dense.bias': '$\mathbf{b}_{m_2}^{\ell}$',
+/home/huisun/bitfit/repo/glue_evaluator.py:115: SyntaxWarning: invalid escape sequence '\m'
+  'output.dense.bias': '$\mathbf{b}_{m_3}^{\ell}$',
+/home/huisun/bitfit/repo/glue_evaluator.py:116: SyntaxWarning: invalid escape sequence '\m'
+  'output.LayerNorm.bias': '$\mathbf{b}_{LN_2}^{\ell}$',
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798491739.887361    3455 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/bitfit/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798491741.219216    3455 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798491741.220769    3455 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+2026-12-28 21:02:22,272 - run_glue - INFO - ############################################################################################
+2026-12-28 21:02:22,272 - run_glue - INFO - ############################################################################################
+2026-12-28 21:02:22,272 - run_glue - INFO - ############################################################################################
+2026-12-28 21:02:22,272 - run_glue - INFO - 
+2026-12-28 21:02:22,272 - run_glue - INFO - Training Details: 
+2026-12-28 21:02:22,272 - run_glue - INFO - ----------------------------------------------
+2026-12-28 21:02:22,272 - run_glue - INFO - Model Name: bert-base-cased
+2026-12-28 21:02:22,272 - run_glue - INFO - Task Name: rte
+2026-12-28 21:02:22,272 - run_glue - INFO - Fine Tuning Type: bitfit
+2026-12-28 21:02:22,272 - run_glue - INFO - Output Directory: /home/huisun/bitfit/runs/attempt-1/output
+2026-12-28 21:02:22,272 - run_glue - INFO - Running on GPU #0
+2026-12-28 21:02:22,272 - run_glue - INFO - Bias Trainable Terms: all bias terms
+2026-12-28 21:02:22,272 - run_glue - INFO - Epochs: 1
+2026-12-28 21:02:22,273 - run_glue - INFO - Learning Rate: 0.001
+2026-12-28 21:02:22,273 - run_glue - INFO - Batch Size: 8
+2026-12-28 21:02:22,273 - run_glue - INFO - Optimizer: AdamW
+2026-12-28 21:02:22,273 - run_glue - INFO - 
+2026-12-28 21:02:22,273 - run_glue - INFO - ############################################################################################
+2026-12-28 21:02:22,273 - run_glue - INFO - ############################################################################################
+2026-12-28 21:02:22,273 - run_glue - INFO - ############################################################################################
+I0000 00:00:1798491742.274910    3455 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798491742.680058    3455 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+2026-12-28 21:02:22,681 - glue_evaluator - INFO - Downloading dataset: rte
+
+Generating train split:   0%|          | 0/2490 [00:00<?, ? examples/s]
+Generating train split: 100%|██████████| 2490/2490 [00:00<00:00, 314809.86 examples/s]
+
+Generating validation split:   0%|          | 0/277 [00:00<?, ? examples/s]
+Generating validation split: 100%|██████████| 277/277 [00:00<00:00, 173044.71 examples/s]
+
+Generating test split:   0%|          | 0/3000 [00:00<?, ? examples/s]
+Generating test split: 100%|██████████| 3000/3000 [00:00<00:00, 589612.11 examples/s]
+
+Map:   0%|          | 0/2490 [00:00<?, ? examples/s]
+Map:  80%|████████  | 2000/2490 [00:00<00:00, 12916.64 examples/s]
+Map: 100%|██████████| 2490/2490 [00:00<00:00, 12941.90 examples/s]
+
+Map:   0%|          | 0/277 [00:00<?, ? examples/s]
+Map: 100%|██████████| 277/277 [00:00<00:00, 11834.92 examples/s]
+
+Map:   0%|          | 0/3000 [00:00<?, ? examples/s]
+Map:  67%|██████▋   | 2000/3000 [00:00<00:00, 15974.44 examples/s]
+Map: 100%|██████████| 3000/3000 [00:00<00:00, 7290.26 examples/s] 
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at bert-base-cased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/optimization.py:591: FutureWarning: This implementation of AdamW is deprecated and will be removed in a future version. Use the PyTorch implementation torch.optim.AdamW instead, or set `no_deprecation_warning=True` to disable this warning
+  warnings.warn(
+
+
+Trainable Components:
+----------------------------------------
+
+bert.embeddings.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.0.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.0.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.0.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.0.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.0.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.0.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.0.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.0.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.1.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.1.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.1.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.1.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.1.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.1.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.1.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.1.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.2.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.2.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.2.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.2.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.2.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.2.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.2.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.2.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.3.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.3.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.3.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.3.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.3.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.3.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.3.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.3.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.4.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.4.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.4.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.4.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.4.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.4.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.4.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.4.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.5.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.5.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.5.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.5.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.5.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.5.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.5.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.5.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.6.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.6.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.6.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.6.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.6.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.6.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.6.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.6.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.7.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.7.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.7.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.7.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.7.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.7.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.7.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.7.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.8.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.8.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.8.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.8.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.8.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.8.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.8.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.8.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.9.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.9.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.9.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.9.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.9.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.9.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.9.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.9.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.10.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.10.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.10.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.10.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.10.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.10.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.10.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.10.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.11.attention.self.query.bias   --->   torch.Size([768])
+bert.encoder.layer.11.attention.self.key.bias   --->   torch.Size([768])
+bert.encoder.layer.11.attention.self.value.bias   --->   torch.Size([768])
+bert.encoder.layer.11.attention.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.11.attention.output.LayerNorm.bias   --->   torch.Size([768])
+bert.encoder.layer.11.intermediate.dense.bias   --->   torch.Size([3072])
+bert.encoder.layer.11.output.dense.bias   --->   torch.Size([768])
+bert.encoder.layer.11.output.LayerNorm.bias   --->   torch.Size([768])
+bert.pooler.dense.bias   --->   torch.Size([768])
+classifier.weight   --->   torch.Size([2, 768])
+classifier.bias   --->   torch.Size([2])
+
+----------------------------------------
+Number of Trainable Parameters: 104450
+
+Traceback (most recent call last):
+  File "/home/huisun/bitfit/repo/run_glue.py", line 168, in <module>
+    main()
+  File "/home/huisun/bitfit/repo/run_glue.py", line 152, in main
+    evaluator.train_and_evaluate(args.epochs, args.output_path)
+  File "/home/huisun/bitfit/repo/glue_evaluator.py", line 288, in train_and_evaluate
+    self.model.cuda(self.device)
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3117, in cuda
+    return super().cuda(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1098, in cuda
+    return self._apply(lambda t: t.cuda(device))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1098, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+                                 ^^^^^^^^^^^^^^
+RuntimeError: Invalid device, must be cuda device
+I0000 00:00:1798491753.386766    3455 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798491753.386802    3455 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
