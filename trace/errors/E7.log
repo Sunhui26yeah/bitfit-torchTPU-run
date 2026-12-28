@@ -1,0 +1,76 @@
+===== occurrence 1 at 2026-12-28T20:58:48Z =====
+WARNING: !!! This TPU is going through a maintenance event, and might be unavailable !!!
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
++ mkdir -p /home/huisun/bitfit
++ cd /home/huisun/bitfit
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/bitfit-torchTPU-run repo
++ python3.12 -m venv venv
++ venv/bin/python -m pip install -q -U pip uv
++ venv/bin/python -m pip install -q torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ venv/bin/python -m uv pip install -q --python venv/bin/python transformers==4.46.3 datasets==3.1.0 scipy scikit-learn matplotlib seaborn
++ venv/bin/python -m pip check
+No broken requirements found.
++ venv/bin/python -m pip list
++ grep -i -E '^(torch|numpy|transformers|tokenizers|datasets|jax|libtpu|scipy|scikit|seaborn|matplotlib)'
+datasets                3.1.0
+libtpu                  0.0.55
+matplotlib              3.11.2
+numpy                   2.6.0
+scikit-learn            1.10.0
+scipy                   1.18.1
+seaborn                 0.13.2
+tokenizers              0.20.3
+torch                   2.16.0+cpu
+torch_tpu               0.3.0
+transformers            4.46.3
++ venv/bin/python -c 'from transformers.optimization import AdamW; print('\''AdamW ok'\'')'
+Traceback (most recent call last):
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /home/huisun/bitfit/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/__init__.py", line 26, in <module>
+    from . import dependency_versions_check
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/dependency_versions_check.py", line 16, in <module>
+    from .utils.versions import require_version, require_version_core
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/utils/__init__.py", line 27, in <module>
+    from .chat_template_utils import DocstringParsingException, TypeHintParsingException, get_json_schema
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 39, in <module>
+    from torch import Tensor
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
