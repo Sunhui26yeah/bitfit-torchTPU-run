@@ -1,0 +1,55 @@
+{
+ "attempt": 2,
+ "type": "smoke",
+ "sha": "d39f6c2bc03f058af9ae3b090ab12dc597122e51",
+ "branch": "attempt-2",
+ "pr": 15,
+ "start_utc": "2026-12-28T21:05:40Z",
+ "end_utc": "2026-12-28T21:06:23Z",
+ "exit_code": 1,
+ "wall_time_s": 42.878643468,
+ "consistency": {
+  "S1 all training losses finite": {
+   "metric": "S1 all training losses finite",
+   "tpu": true,
+   "gpu": true,
+   "difference": null,
+   "threshold": "finite",
+   "pass": true
+  },
+  "S2 mean training loss, epoch 1": {
+   "metric": "S2 mean training loss, epoch 1",
+   "tpu": 0.73,
+   "gpu": 0.704,
+   "difference": 0.026,
+   "threshold": 0.05,
+   "pass": true
+  },
+  "S3 validation accuracy after epoch 1 (%)": {
+   "metric": "S3 validation accuracy after epoch 1 (%)",
+   "tpu": 62.82,
+   "gpu": 62.09,
+   "difference": 0.722,
+   "threshold": 6,
+   "pass": true
+  },
+  "S4 trainable parameters": {
+   "metric": "S4 trainable parameters",
+   "tpu": 104450,
+   "gpu": 104450,
+   "difference": 0,
+   "threshold": 0,
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": "AttributeError: 'YTick' object has no attribute 'label'",
+ "fixes_issue": [
+  14,
+  10
+ ],
+ "opened_issue": [
+  17,
+  16
+ ]
+}
