@@ -1,0 +1,21 @@
+{
+ "attempt": 1,
+ "type": "smoke",
+ "sha": "ce49fa624600d2aad7993701145742d062f9f16f",
+ "branch": "attempt-1",
+ "pr": 9,
+ "start_utc": "2026-12-28T21:02:12Z",
+ "end_utc": "2026-12-28T21:02:34Z",
+ "exit_code": 1,
+ "wall_time_s": 22.211686837,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "RuntimeError: Invalid device, must be cuda device",
+ "fixes_issue": null,
+ "opened_issue": [
+  14,
+  10,
+  11,
+  12
+ ]
+}
