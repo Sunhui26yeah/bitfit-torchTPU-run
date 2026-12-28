@@ -1,0 +1,37 @@
+===== occurrence 1 at 2026-12-28T20:53:25Z =====
+Using Cached Shard Index for conda-forge/linux-64                                                   ✔ Done
+Using Cached Shard Index for conda-forge/noarch                                                     ✔ Done
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+Fetching and Parsing Packages' Shards                                                     ✔ Done (0.2 sec)
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (0.3 sec)
+Using Cached Shard Index for conda-forge/linux-64                                                   ✔ Done
+Using Cached Shard Index for conda-forge/noarch                                                     ✔ Done
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+Fetching and Parsing Packages' Shards                                                     ✔ Done (0.2 sec)
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (0.3 sec)
+error    libmamba Could not solve for environment specs
+    The following package could not be installed
+    └─ setuptools =51.0.0 * does not exist (perhaps a typo or a missing channel).
+critical libmamba Could not solve for environment specs
+======
+Linking pip-20.3.3-pyhd8ed1ab_0
+Linking setuptools-69.0.3-pyhd8ed1ab_0
+Linking wheel-0.42.0-pyhd8ed1ab_0
+
+Transaction finished
+
+
+To activate this environment, use:
+
+    micromamba activate /home/huisun/bitfit/venv
+
+Or to execute a single command in this environment, use:
+
+    micromamba run -p /home/huisun/bitfit/venv mycommand
+
+Python 3.7.9
+pip 20.3.3 from /home/huisun/bitfit/venv/lib/python3.7/site-packages/pip (python 3.7)
