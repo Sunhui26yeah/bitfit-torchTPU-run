@@ -1,0 +1,2 @@
+epoch,train_loss,train_acc,val_acc
+0,0.728,0.68313,0.63177

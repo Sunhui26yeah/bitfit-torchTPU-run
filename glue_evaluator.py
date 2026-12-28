@@ -142,6 +142,9 @@ class GLUEvaluator:
         self.task_name = task_name
         self.model_name = model_name
         self.device = get_device(device)
+        if self.device is not None and self.device.type == 'tpu':
+            # torch_tpu defaults to 'medium' (bfloat16-level matmuls); 'highest' is the stock PyTorch default
+            torch.set_float32_matmul_precision('highest')
 
         # initialization
         self.is_regression = task_name == 'stsb'

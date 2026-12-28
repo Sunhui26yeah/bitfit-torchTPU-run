@@ -1,0 +1,52 @@
+{
+ "attempt": 4,
+ "type": "smoke",
+ "sha": "113d698b6a0929bfeb8e6b8bddb93e4705b955cd",
+ "branch": "attempt-4",
+ "pr": 21,
+ "start_utc": "2026-12-28T21:10:50Z",
+ "end_utc": "2026-12-28T21:11:38Z",
+ "exit_code": 0,
+ "wall_time_s": 47.639812544,
+ "consistency": {
+  "S1 all training losses finite": {
+   "metric": "S1 all training losses finite",
+   "tpu": true,
+   "gpu": true,
+   "difference": null,
+   "threshold": "finite",
+   "pass": true
+  },
+  "S2 mean training loss, epoch 1": {
+   "metric": "S2 mean training loss, epoch 1",
+   "tpu": 0.728,
+   "gpu": 0.704,
+   "difference": 0.024,
+   "threshold": 0.05,
+   "pass": true
+  },
+  "S3 validation accuracy after epoch 1 (%)": {
+   "metric": "S3 validation accuracy after epoch 1 (%)",
+   "tpu": 63.18,
+   "gpu": 62.09,
+   "difference": 1.083,
+   "threshold": 6,
+   "pass": true
+  },
+  "S4 trainable parameters": {
+   "metric": "S4 trainable parameters",
+   "tpu": 104450,
+   "gpu": 104450,
+   "difference": 0,
+   "threshold": 0,
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": [
+  20,
+  19
+ ],
+ "opened_issue": null
+}
