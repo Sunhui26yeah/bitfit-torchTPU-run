@@ -519,7 +519,7 @@ class GLUEvaluator:
 
         # align the y-axis text to the left
         yax = ax.get_yaxis()
-        pad = max(T.label.get_window_extent().width for T in yax.majorTicks)
+        pad = max(T.label1.get_window_extent().width for T in yax.majorTicks)
         yax.set_tick_params(pad=pad)
 
         if output_path:
