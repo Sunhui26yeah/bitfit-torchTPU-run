@@ -1,0 +1,49 @@
+{
+ "attempt": 5,
+ "type": "full",
+ "sha": "99eea65eb87a285b8fab9854d6b03556c5341261",
+ "branch": "attempt-5",
+ "pr": 22,
+ "start_utc": "2026-12-28T21:12:25Z",
+ "end_utc": "2026-12-28T21:20:27Z",
+ "exit_code": 0,
+ "wall_time_s": 481.720319441,
+ "consistency": {
+  "F1 best validation accuracy (%)": {
+   "metric": "F1 best validation accuracy (%)",
+   "tpu": 71.12,
+   "gpu": 71.84,
+   "difference": 0.722,
+   "threshold": 2.5,
+   "pass": true
+  },
+  "F2 mean validation accuracy, last 5 epochs (%)": {
+   "metric": "F2 mean validation accuracy, last 5 epochs (%)",
+   "tpu": 69.17,
+   "gpu": 69.96,
+   "difference": 0.7942,
+   "threshold": 2.5,
+   "pass": true
+  },
+  "F3 epoch-mean training loss (values: mean over epochs; difference: mean absolute difference)": {
+   "metric": "F3 epoch-mean training loss (values: mean over epochs; difference: mean absolute difference)",
+   "tpu": 0.5076,
+   "gpu": 0.5061,
+   "difference": 0.0112,
+   "threshold": 0.05,
+   "pass": true
+  },
+  "F4 trainable parameters": {
+   "metric": "F4 trainable parameters",
+   "tpu": 104450,
+   "gpu": 104450,
+   "difference": 0,
+   "threshold": 0,
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": null,
+ "opened_issue": null
+}
