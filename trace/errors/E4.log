@@ -1,0 +1,9 @@
+===== occurrence 1 at 2026-12-28T20:53:04Z =====
++ cd /home/huisun/bitfit
++ mkdir -p mm
++ curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest
++ tar -xj -C mm bin/micromamba
+tar (grandchild): bzip2: Cannot exec: No such file or directory
+tar (grandchild): Error is not recoverable: exiting now
+tar: Child died with signal 13
+tar: Error is not recoverable: exiting now
