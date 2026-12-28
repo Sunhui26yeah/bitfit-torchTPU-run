@@ -1,0 +1,15 @@
+===== occurrence 1 at 2026-12-28T20:52:30Z =====
++ mkdir -p /home/huisun/bitfit
++ cd /home/huisun/bitfit
++ which uv
+/home/huisun/.local/bin/uv
++ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/bitfit-torchTPU-run repo
++ git -C repo log --oneline
++ tail -1
+12e6fb8 1. Original code: https://github.com/benzakenelad/BitFit @ 7ead19a8350a01d5701f9e2df896a1c5b42c3723
++ git -C repo checkout -q 12e6fb8
++ uv python install 3.7
+error: No download found for request: cpython-3.7-linux-x86_64-gnu
