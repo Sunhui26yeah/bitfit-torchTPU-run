@@ -1,0 +1,466 @@
+Every setup step on both VMs, in order, failed ones included. Multi-line commands are joined with ";".
+
+===== 2026-12-28T205101Z | gpu VM | probe | exit=255
+$ nvidia-smi; df -h / ; free -g|head -2; python3 --version; which uv conda; ls -la ~; ls ~/.cache ~/.cache/huggingface 2>/dev/null; pgrep -fa python | head
+--- output
+ssh: connect to host 34.48.67.150 port 22: Connection refused
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].
+
+===== 2026-12-28T205122Z | gpu VM | probe | exit=0
+$ nvidia-smi; df -h / ; free -g|head -2; python3 --version; which uv conda; ls -la ~; ls ~/.cache ~/.cache/huggingface 2>/dev/null; pgrep -fa python | head
+--- output
+Mon Dec 28 20:51:24 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L4                      On  |   00000000:00:03.0 Off |                    0 |
+| N/A   50C    P8             14W /   72W |       0MiB /  23034MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G   36G  110G  25% /
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          30           0           0          30
+Python 3.10.12
+total 76
+drwxr-x--- 11 huisun huisun 4096 Dec 28 05:14 .
+drwxr-xr-x  5 root   root   4096 Dec 26 05:07 ..
+-rw-r--r--  1 huisun huisun  220 Jan  6  2022 .bash_logout
+-rw-r--r--  1 huisun huisun 3797 Dec 26 05:21 .bashrc
+drwx------  5 huisun huisun 4096 Dec 28 04:16 .cache
+drwxrwxr-x  4 huisun huisun 4096 Dec 28 04:13 .config
+drwxrwxr-x  4 huisun huisun 4096 Dec 28 04:13 .local
+drwx------  3 huisun huisun 4096 Dec 28 04:14 .nv
+-rw-r--r--  1 huisun huisun  833 Dec 26 05:21 .profile
+drwx------  2 huisun huisun 4096 Dec 28 20:51 .ssh
+-rw-rw-r--  1 huisun huisun   26 Dec 26 05:21 .zshrc
+drwxrwxr-x  9 huisun huisun 4096 Dec 28 04:18 cola
+-rw-r--r--  1 huisun huisun 1368 Dec 28 04:13 gpu_setup.sh
+-rw-r--r--  1 huisun huisun 1152 Dec 28 04:14 gpu_setup2.sh
+-rw-r--r--  1 huisun huisun  139 Dec 28 04:13 req_common.txt
+drwxrwxr-x  5 huisun huisun 4096 Dec 28 04:17 runs
+drwxrwxr-x  6 huisun huisun 4096 Dec 28 05:30 sparseadapter
+drwxrwxr-x  5 huisun huisun 4096 Dec 28 04:15 venv_cola
+-rw-r--r--  1 huisun huisun 2212 Dec 28 04:18 wandb_history.py
+/home/huisun/.cache:
+huggingface
+motd.legal-displayed
+uv
+wandb
+
+/home/huisun/.cache/huggingface:
+datasets
+hub
+metrics
+modules
+transformers
+560 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+608 /usr/bin/python3 /usr/lib/ubuntu-advantage/daemon.py
+797 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+1124 bash -c nvidia-smi; df -h / ; free -g|head -2; python3 --version; which uv conda; ls -la ~; ls ~/.cache ~/.cache/huggingface 2>/dev/null; pgrep -fa python | head
+
+===== 2026-12-28T205210Z | gpu VM | setup_env | exit=2
+$ export PATH=$HOME/.local/bin:$PATH;set -ex;mkdir -p ~/bitfit && cd ~/bitfit;which uv || (curl -LsSf https://astral.sh/uv/install.sh | sh);uv --version;[ -d repo ] || git clone -q https://github.com/Sunhui26yeah/bitfit-torchTPU-run repo;git -C repo log --oneline | tail -1; git -C repo checkout -q 12e6fb8;uv python install 3.7;uv venv --python 3.7 venv;# pip section of environment.yml; torch 1.7.1 (cu102) has no kernels for the L4, so take the same versions from the cu110 channel;sed -n '/- pip:/,/^prefix/p' repo/environment.yml | sed '1d;$d;s/^ *- //' | sed 's/^torch==1.7.1$/torch==1.7.1+cu110/;s/^torchvision==0.8.2$/torchvision==0.8.2+cu110/' > req.txt;cat req.txt | wc -l;VIRTUAL_ENV=$PWD/venv uv pip install setuptools==51.0.0 wheel==0.36.2 pip==20.3.3;VIRTUAL_ENV=$PWD/venv venv/bin/pip install -q -r req.txt -f https://download.pytorch.org/whl/torch_stable.html;venv/bin/python -c ";import torch;print(torch.__version__,torch.version.cuda,torch.cuda.is_available(),torch.cuda.get_device_name(0),torch.cuda.get_arch_list());x=torch.randn(64,64,device='cuda');print((x@x).sum(), torch.nn.functional.gelu(x).mean());import transformers,datasets;print(transformers.__version__,datasets.__version__)"
+--- output
++ mkdir -p /home/huisun/bitfit
++ cd /home/huisun/bitfit
++ which uv
+/home/huisun/.local/bin/uv
++ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/bitfit-torchTPU-run repo
++ git -C repo log --oneline
++ tail -1
+12e6fb8 1. Original code: https://github.com/benzakenelad/BitFit @ 7ead19a8350a01d5701f9e2df896a1c5b42c3723
++ git -C repo checkout -q 12e6fb8
++ uv python install 3.7
+error: No download found for request: cpython-3.7-linux-x86_64-gnu
+
+===== 2026-12-28T205304Z | gpu VM | setup_env2 | exit=2
+$ export PATH=$HOME/.local/bin:$PATH;set -ex;cd ~/bitfit;mkdir -p mm && curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C mm bin/micromamba;mm/bin/micromamba create -y -q -r $PWD/mm -p $PWD/venv -c conda-forge python=3.7.9 pip=20.3.3 setuptools=51.0.0 wheel=0.36.2;sed -n '/- pip:/,/^prefix/p' repo/environment.yml | sed '1d;$d;s/^ *- //' | sed 's/^torch==1.7.1$/torch==1.7.1+cu110/;s/^torchvision==0.8.2$/torchvision==0.8.2+cu110/' > req.txt;wc -l req.txt;venv/bin/python -m pip install -q -r req.txt -f https://download.pytorch.org/whl/torch_stable.html;venv/bin/python -c ";import torch;print(torch.__version__,torch.version.cuda,torch.cuda.is_available(),torch.cuda.get_device_name(0),torch.cuda.get_arch_list());x=torch.randn(64,64,device='cuda');print((x@x).sum(), torch.nn.functional.gelu(x).mean());import transformers,datasets;print(transformers.__version__,datasets.__version__)"
+--- output
++ cd /home/huisun/bitfit
++ mkdir -p mm
++ curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest
++ tar -xj -C mm bin/micromamba
+tar (grandchild): bzip2: Cannot exec: No such file or directory
+tar (grandchild): Error is not recoverable: exiting now
+tar: Child died with signal 13
+tar: Error is not recoverable: exiting now
+
+===== 2026-12-28T205323Z | gpu VM | setup_env3 | exit=1
+$ export PATH=$HOME/.local/bin:$PATH;set -ex;cd ~/bitfit;mkdir -p mm/bin && curl -fLsS -o mm/bin/micromamba https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64 && chmod +x mm/bin/micromamba;mm/bin/micromamba create -y -q -r $PWD/mm -p $PWD/venv -c conda-forge python=3.7.9 pip=20.3.3 setuptools=51.0.0 wheel=0.36.2;sed -n '/- pip:/,/^prefix/p' repo/environment.yml | sed '1d;$d;s/^ *- //' | sed 's/^torch==1.7.1$/torch==1.7.1+cu110/;s/^torchvision==0.8.2$/torchvision==0.8.2+cu110/' > req.txt;wc -l req.txt;venv/bin/python -m pip install -q -r req.txt -f https://download.pytorch.org/whl/torch_stable.html;venv/bin/python -c ";import torch;print(torch.__version__,torch.version.cuda,torch.cuda.is_available(),torch.cuda.get_device_name(0),torch.cuda.get_arch_list());x=torch.randn(64,64,device='cuda');print((x@x).sum(), torch.nn.functional.gelu(x).mean());import transformers,datasets;print(transformers.__version__,datasets.__version__)"
+--- output
++ cd /home/huisun/bitfit
++ mkdir -p mm/bin
++ curl -fLsS -o mm/bin/micromamba https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64
++ chmod +x mm/bin/micromamba
++ mm/bin/micromamba create -y -q -r /home/huisun/bitfit/mm -p /home/huisun/bitfit/venv -c conda-forge python=3.7.9 pip=20.3.3 setuptools=51.0.0 wheel=0.36.2
+
+===== 2026-12-28T205331Z | gpu VM | mm_verbose | exit=0
+$ cd ~/bitfit; mm/bin/micromamba create -y -r $PWD/mm -p $PWD/venv -c conda-forge python=3.7.9 pip=20.3.3 setuptools=51.0.0 wheel=0.36.2 --dry-run 2>&1 | tail -25; echo ======; mm/bin/micromamba create -y -r $PWD/mm -p $PWD/venv -c conda-forge python=3.7.9 pip=20.3.3 2>&1 | tail -15; venv/bin/python --version; venv/bin/python -m pip --version
+--- output
+Using Cached Shard Index for conda-forge/linux-64                                                   ✔ Done
+Using Cached Shard Index for conda-forge/noarch                                                     ✔ Done
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+Fetching and Parsing Packages' Shards                                                     ✔ Done (0.2 sec)
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (0.3 sec)
+Using Cached Shard Index for conda-forge/linux-64                                                   ✔ Done
+Using Cached Shard Index for conda-forge/noarch                                                     ✔ Done
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+Fetching and Parsing Packages' Shards                                                     ✔ Done (0.2 sec)
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (0.3 sec)
+error    libmamba Could not solve for environment specs
+    The following package could not be installed
+    └─ setuptools =51.0.0 * does not exist (perhaps a typo or a missing channel).
+critical libmamba Could not solve for environment specs
+======
+Linking pip-20.3.3-pyhd8ed1ab_0
+Linking setuptools-69.0.3-pyhd8ed1ab_0
+Linking wheel-0.42.0-pyhd8ed1ab_0
+
+Transaction finished
+
+
+To activate this environment, use:
+
+    micromamba activate /home/huisun/bitfit/venv
+
+Or to execute a single command in this environment, use:
+
+    micromamba run -p /home/huisun/bitfit/venv mycommand
+
+Python 3.7.9
+pip 20.3.3 from /home/huisun/bitfit/venv/lib/python3.7/site-packages/pip (python 3.7)
+
+===== 2026-12-28T205404Z | gpu VM | setup_env4 | exit=0
+$ set -ex;cd ~/bitfit;venv/bin/python -m pip install -q setuptools==51.0.0 wheel==0.36.2;sed -n '/- pip:/,/^prefix/p' repo/environment.yml | sed '1d;$d;s/^ *- //' | sed 's/^torch==1.7.1$/torch==1.7.1+cu110/;s/^torchvision==0.8.2$/torchvision==0.8.2+cu110/' > req.txt;wc -l req.txt;venv/bin/python -m pip install -q -r req.txt -f https://download.pytorch.org/whl/torch_stable.html;venv/bin/python -c ";import torch;print(torch.__version__,torch.version.cuda,torch.cuda.is_available(),torch.cuda.get_device_name(0),torch.cuda.get_arch_list());x=torch.randn(64,64,device='cuda');print((x@x).sum(), torch.nn.functional.gelu(x).mean());import transformers,datasets;print(transformers.__version__,datasets.__version__)"
+--- output
++ cd /home/huisun/bitfit
++ venv/bin/python -m pip install -q setuptools==51.0.0 wheel==0.36.2
+90 req.txt
++ sed -n '/- pip:/,/^prefix/p' repo/environment.yml
++ sed '1d;$d;s/^ *- //'
++ sed 's/^torch==1.7.1$/torch==1.7.1+cu110/;s/^torchvision==0.8.2$/torchvision==0.8.2+cu110/'
++ wc -l req.txt
++ venv/bin/python -m pip install -q -r req.txt -f https://download.pytorch.org/whl/torch_stable.html
++ venv/bin/python -c '
+import torch;print(torch.__version__,torch.version.cuda,torch.cuda.is_available(),torch.cuda.get_device_name(0),torch.cuda.get_arch_list())
+x=torch.randn(64,64,device='\''cuda'\'');print((x@x).sum(), torch.nn.functional.gelu(x).mean())
+import transformers,datasets;print(transformers.__version__,datasets.__version__)'
+1.7.1+cu110 11.0 True NVIDIA L4 ['sm_37', 'sm_50', 'sm_60', 'sm_70', 'sm_75', 'sm_80']
+tensor(-674.1018, device='cuda:0') tensor(0.2762, device='cuda:0')
+4.2.1 1.1.2
+
+===== 2026-12-28T205753Z | tpu VM | probe | exit=0
+$ df -h / | tail -1; free -g | head -2; python3 --version; which uv python3.11 python3.12; ls -la ~; ls ~/.cache 2>/dev/null; ls /dev/accel* /dev/vfio 2>/dev/null; pgrep -fa "python" | head -5
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+ssh: connect to host 34.174.1.186 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+SSH: Attempting to connect to worker 0...
+/dev/root        97G   18G   79G  19% /
+               total        used        free      shared  buff/cache   available
+Mem:              47           0          45           0           0          45
+Python 3.10.12
+/usr/bin/python3.11
+/usr/bin/python3.12
+total 60
+drwxr-x--- 8 huisun huisun 4096 Dec 28 05:12 .
+drwxr-xr-x 7 root   root   4096 Dec 26 05:05 ..
+-rw-r--r-- 1 huisun huisun  220 Jan  6  2022 .bash_logout
+-rw-r--r-- 1 huisun huisun 3771 Jan  6  2022 .bashrc
+drwx------ 5 huisun huisun 4096 Dec 28 04:37 .cache
+-rw-r--r-- 1 huisun huisun  807 Jan  6  2022 .profile
+drwx------ 2 huisun huisun 4096 Dec 28 20:58 .ssh
+drwxrwxr-x 9 huisun huisun 4096 Dec 28 04:37 cola
+-rw-r--r-- 1 huisun huisun 1814 Dec 28 04:35 probe1.py
+-rw-r--r-- 1 huisun huisun  139 Dec 28 04:09 req_common.txt
+drwxrwxr-x 4 huisun huisun 4096 Dec 28 04:37 runs
+drwxrwxr-x 7 huisun huisun 4096 Dec 28 05:38 sparseadapter
+-rw-r--r-- 1 huisun huisun 1000 Dec 28 04:09 tpu_setup.sh
+drwxrwxr-x 6 huisun huisun 4096 Dec 28 04:10 venv_cola_tpu
+-rw-r--r-- 1 huisun huisun 2212 Dec 28 04:43 wandb_history.py
+huggingface
+motd.legal-displayed
+pip
+wandb
+/dev/vfio:
+0
+devices
+vfio
+704 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+1929 bash -c df -h / | tail -1; free -g | head -2; python3 --version; which uv python3.11 python3.12; ls -la ~; ls ~/.cache 2>/dev/null; ls /dev/accel* /dev/vfio 2>/dev/null; pgrep -fa "python" | head -5
+
+===== 2026-12-28T205848Z | tpu VM | setup_env | exit=1
+$ set -ex;mkdir -p ~/bitfit && cd ~/bitfit;[ -d repo ] || git clone -q https://github.com/Sunhui26yeah/bitfit-torchTPU-run repo;python3.12 -m venv venv;venv/bin/python -m pip install -q -U pip uv;venv/bin/python -m pip install -q torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu;venv/bin/python -m uv pip install -q --python venv/bin/python transformers==4.46.3 datasets==3.1.0 scipy scikit-learn matplotlib seaborn;venv/bin/python -m pip check || true;venv/bin/python -m pip list 2>/dev/null | grep -i -E "^(torch|numpy|transformers|tokenizers|datasets|jax|libtpu|scipy|scikit|seaborn|matplotlib)";venv/bin/python -c "from transformers.optimization import AdamW; print('AdamW ok')"
+--- output
+WARNING: !!! This TPU is going through a maintenance event, and might be unavailable !!!
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
++ mkdir -p /home/huisun/bitfit
++ cd /home/huisun/bitfit
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/bitfit-torchTPU-run repo
++ python3.12 -m venv venv
++ venv/bin/python -m pip install -q -U pip uv
++ venv/bin/python -m pip install -q torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ venv/bin/python -m uv pip install -q --python venv/bin/python transformers==4.46.3 datasets==3.1.0 scipy scikit-learn matplotlib seaborn
++ venv/bin/python -m pip check
+No broken requirements found.
++ venv/bin/python -m pip list
++ grep -i -E '^(torch|numpy|transformers|tokenizers|datasets|jax|libtpu|scipy|scikit|seaborn|matplotlib)'
+datasets                3.1.0
+libtpu                  0.0.55
+matplotlib              3.11.2
+numpy                   2.6.0
+scikit-learn            1.10.0
+scipy                   1.18.1
+seaborn                 0.13.2
+tokenizers              0.20.3
+torch                   2.16.0+cpu
+torch_tpu               0.3.0
+transformers            4.46.3
++ venv/bin/python -c 'from transformers.optimization import AdamW; print('\''AdamW ok'\'')'
+Traceback (most recent call last):
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /home/huisun/bitfit/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/__init__.py", line 26, in <module>
+    from . import dependency_versions_check
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/dependency_versions_check.py", line 16, in <module>
+    from .utils.versions import require_version, require_version_core
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/utils/__init__.py", line 27, in <module>
+    from .chat_template_utils import DocstringParsingException, TypeHintParsingException, get_json_schema
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 39, in <module>
+    from torch import Tensor
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/home/huisun/bitfit/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
+
+===== 2026-12-28T210003Z | tpu VM | diag_glue | exit=0
+$ cd ~/bitfit; ls venv/lib/python3.12/site-packages/torch_tpu/csrc/common; venv/bin/python -m pip show torch_tpu | grep -i requires; grep -i "requires-dist" venv/lib/python3.12/site-packages/torch_tpu-*/METADATA; echo ==FREEZE; venv/bin/python -m pip freeze
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+glue_2_11_0
+glue_2_12_0
+glue_2_13_0
+glue_2_14_0
+glue_2_15_0
+libxla_base.so
+Requires: absl-py, frozendict, immutabledict, libtpu, numpy, portpicker, pyzmq, tensorboard, torch
+Requires-Dist: numpy>=2
+Requires-Dist: absl-py>=2
+Requires-Dist: libtpu>=0.0.50
+Requires-Dist: portpicker>=1.6
+Requires-Dist: tensorboard>=2.20
+Requires-Dist: frozendict>=2
+Requires-Dist: immutabledict>=4
+Requires-Dist: pyzmq>=27
+Requires-Dist: torch>=2.11.0; python_version < '3.15'
+Requires-Dist: torch>=2.15.0; python_version >= '3.15'
+==FREEZE
+absl-py==2.5.1
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+cloudpickle==3.1.3
+contourpy==1.4.0
+cycler==0.12.1
+datasets==3.1.0
+dill==0.3.8
+filelock==4.7.0
+fonttools==4.69.1
+frozendict==2.5.1
+frozenlist==1.8.0
+fsspec==2024.9.0
+grpcio==1.86.1
+hf-xet==1.8.2
+huggingface_hub==0.36.2
+idna==3.22
+immutabledict==4.3.1
+Jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+libtpu==0.0.55
+Markdown==3.11.5
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mpmath==1.3.0
+multidict==7.3.0
+multiprocess==0.70.16
+narwhals==2.31.0
+networkx==3.7
+numpy==2.6.0
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+portpicker==1.6.0
+propcache==0.5.4
+protobuf==7.37.1
+psutil==7.2.2
+pyarrow==27.0.0
+pyparsing==3.3.4
+python-dateutil==4.0.0
+PyYAML==6.0.5
+pyzmq==27.3.0
+regex==2026.12.31
+requests==2.34.2
+safetensors==0.8.0
+scikit-learn==1.10.0
+scipy==1.18.1
+seaborn==0.13.2
+setuptools==84.2.1
+sympy==1.14.0
+tensorboard==2.22.0
+tensorboard-data-server==0.7.2
+threadpoolctl==3.8.0
+tokenizers==0.20.3
+torch==2.16.0+cpu
+torch_tpu==0.3.0
+tqdm==4.70.2
+transformers==4.46.3
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+uv==0.14.0
+Werkzeug==3.1.9
+xxhash==4.1.0
+yarl==1.25.1
+
+===== 2026-12-28T210029Z | tpu VM | setup_torch215 | exit=0
+$ cd ~/bitfit; set -x; venv/bin/python -m pip install -q "torch==2.15.*" torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu; venv/bin/python -c ";import torch;print(torch.__version__, torch.cuda.is_available());x=torch.randn(8,8,device=\"tpu\");print((x@x).sum().cpu(), x.device);from transformers.optimization import AdamW"
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
++ venv/bin/python -m pip install -q 'torch==2.15.*' torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ venv/bin/python -c '
+import torch;print(torch.__version__, torch.cuda.is_available());x=torch.randn(8,8,device="tpu");print((x@x).sum().cpu(), x.device)
+from transformers.optimization import AdamW'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798491652.904012    3017 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/bitfit/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798491654.316193    3017 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798491654.317738    3017 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+I0000 00:00:1798491654.324631    3017 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798491654.750644    3017 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798491654.764265    3206 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798491654.764280    3206 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798491656.345123    3017 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798491656.345149    3017 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=4
+num_cache_hits=0 {0.0%}
+num_compilations=4
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+2.15.0+cpu False
+tensor(15.5613) tpu:0
+
+===== 2026-12-28T210907Z | tpu VM | probe_precision | exit=0
+$ cd ~/bitfit; cat > probe_prec.py <<'P';import torch, torch_tpu, inspect;torch.manual_seed(0);a=torch.randn(256,768); b=torch.randn(768,256); ref=(a.double()@b.double());def err(x): return ((x.double().cpu()-ref).norm()/ref.norm()).item();print('cpu float32 rel err', err(a@b)); print('default precision setting', torch.get_float32_matmul_precision());A,B=a.to('tpu'),b.to('tpu');print('tpu float32 default', err(A@B));bf=(a.bfloat16()@b.bfloat16()); print('cpu bfloat16 inputs, for scale', err(bf));for p in ('highest','high','medium'):;    torch.set_float32_matmul_precision(p); print('tpu float32', p, err(A@B), 'linear', err(torch.nn.functional.linear(A,B.T)));P;venv/bin/python probe_prec.py 2>&1 | grep -E "rel err|setting|tpu float32|bfloat|Error|error";echo ==; grep -rn -i -E "matmul_precision|operand_precision|precision_config" venv/lib/python3.12/site-packages/torch_tpu --include=*.py --include=*.md --include=*.pyi | cut -c1-260 | head -25;echo ==; strings -n 8 $(ls venv/lib/python3.12/site-packages/torch_tpu/csrc/common/glue_2_15_0/*.so) | grep -i -E "TORCH_TPU_[A-Z_]*(PREC|MATMUL)|float32_matmul" | sort -u | head
+--- output
+SSH key found in project metadata; not updating instance.
+Using ssh batch size of 1. Attempting to SSH into 1 nodes with a total of 1 workers.
+SSH: Attempting to connect to worker 0...
+  torch.set_float32_matmul_precision(p); print('tpu float32', p, err(A@B), 'linear', err(torch.nn.functional.linear(A,B.T)))
+cpu float32 rel err 2.4989748255491125e-07
+default precision setting medium
+tpu float32 default 0.0023386021379831466
+cpu bfloat16 inputs, for scale 0.0028697112183498664
+tpu float32 highest 8.203733374188116e-08 linear 8.203733374188116e-08
+tpu float32 high 1.3001514465453807e-05 linear 1.3001514465453807e-05
+tpu float32 medium 0.0023386021379831466 linear 0.0023386021379831466
+==
+venv/lib/python3.12/site-packages/torch_tpu/_internal/precision/precision.py:59:  This setting overrides `torch.set_float32_matmul_precision`, the global knob
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:326:  # Monkey patch torch.set_float32_matmul_precision and
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:327:  # torch.get_float32_matmul_precision to maintain global precision state.
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:330:  @functools.wraps(torch.set_float32_matmul_precision)
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:345:  @functools.wraps(torch.get_float32_matmul_precision)
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:361:  torch.set_float32_matmul_precision = _tpu_set_precision
+venv/lib/python3.12/site-packages/torch_tpu/_loader.py:362:  torch.get_float32_matmul_precision = _tpu_get_precision
+==
+torch.set_float32_matmul_precision('medium') for better 
