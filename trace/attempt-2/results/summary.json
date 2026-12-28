@@ -1,0 +1,17 @@
+{
+ "epochs": 1,
+ "logged_steps": 312,
+ "epoch_loss": [
+  0.73
+ ],
+ "train_acc": [
+  0.67912
+ ],
+ "val_acc": [
+  0.62816
+ ],
+ "best_val_acc": 0.62816,
+ "last5_val_acc": 0.62816,
+ "trainable_params": 104450,
+ "all_losses_finite": true
+}
